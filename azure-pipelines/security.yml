@@ -54,8 +54,8 @@ stages:
               pyproject = tomllib.loads(Path("python/pyproject.toml").read_text(encoding="utf-8"))
               print("\n".join(pyproject["project"]["dependencies"]))
               PY
-              pip-audit --format json -r artifacts/python-audit-requirements.txt -o artifacts/pip-audit.json || audit_status=$?
-              pip-audit --strict -r artifacts/python-audit-requirements.txt
+              python -m pip_audit --format json -r artifacts/python-audit-requirements.txt -o artifacts/pip-audit.json || audit_status=$?
+              python -m pip_audit --strict -r artifacts/python-audit-requirements.txt
             displayName: Run pip-audit
 
           - publish: artifacts
