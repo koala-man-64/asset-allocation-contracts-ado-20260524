@@ -97,7 +97,6 @@ stages:
 
           - script: |
               set -euo pipefail
-              corepack enable
               pnpm install --frozen-lockfile
               pnpm typecheck
               mkdir -p ../artifacts/ts

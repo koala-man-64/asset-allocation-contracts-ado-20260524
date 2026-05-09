@@ -26,7 +26,13 @@ steps:
           raise SystemExit(f"Expected Python {expected}.x, got {sys.version.split()[0]}")
       PY
 
-      node -e "const expected = (process.env.NODE_VERSION || '20.x').split('.')[0]; const actual = process.versions.node.split('.')[0]; if (actual !== expected) { throw new Error(`Expected Node ${expected}.x, got ${process.version}`); }"
+      node - <<'NODE'
+      const expected = (process.env.NODE_VERSION || "20.x").split(".")[0];
+      const actual = process.versions.node.split(".")[0];
+      if (actual !== expected) {
+        throw new Error(`Expected Node ${expected}.x, got ${process.version}`);
+      }
+      NODE
 
       actual_pnpm="$(pnpm --version)"
       if [ "${actual_pnpm}" != "${PNPM_VERSION}" ]; then

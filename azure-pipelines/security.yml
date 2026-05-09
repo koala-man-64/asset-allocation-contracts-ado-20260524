@@ -75,7 +75,6 @@ stages:
 
           - script: |
               set -euo pipefail
-              corepack enable
               mkdir -p ../artifacts/ts
               pnpm install --frozen-lockfile
               pnpm audit --json > ../artifacts/ts/pnpm-audit.json || true
